@@ -23,6 +23,24 @@
     --font-sans: 'Inter', sans-serif;
   }
 
+  html[data-theme="light"]{
+    --bg: #f6f8f7;
+    --bg-panel: #ffffff;
+    --bg-panel-2: #eef2f0;
+    --line: #dbe3df;
+    --line-soft: #e6ebe8;
+    --text: #0e1512;
+    --text-dim: #4c5b55;
+    --text-faint: #8b9c94;
+    --signal: #0f9d5c;
+    --signal-dim: #0c7c49;
+    --amber: #c97a1a;
+  }
+
+  html, body, .terminal, .skill-card, .project-card, .stat, nav, .clink, .btn, .cert-item, .ach-item, .workflow, .profile-frame{
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+
   *{ margin:0; padding:0; box-sizing:border-box; }
 
   html{ scroll-behavior:smooth; }
@@ -77,6 +95,19 @@
   .nav-links a:hover{ color:var(--text); }
   .nav-links a:hover::before{ opacity:1; }
   .nav-toggle{ display:none; }
+
+  .theme-toggle{
+    width:38px; height:38px; border-radius:8px; border:1px solid var(--line);
+    background:var(--bg-panel); color:var(--text-dim); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    margin-left:28px; transition:all 0.25s ease; flex-shrink:0;
+  }
+  .theme-toggle:hover{ border-color:var(--signal-dim); color:var(--signal); }
+  .theme-toggle svg{ width:17px; height:17px; }
+  .theme-toggle .icon-sun{ display:none; }
+  html[data-theme="light"] .theme-toggle .icon-moon{ display:none; }
+  html[data-theme="light"] .theme-toggle .icon-sun{ display:block; }
+  .nav-right{ display:flex; align-items:center; }
 
   /* Hero */
   .hero{
@@ -203,9 +234,28 @@
     letter-spacing:0.03em;
   }
 
+  /* Vision */
+  .vision-statement{
+    font-family:var(--font-sans); font-weight:700;
+    font-size:clamp(24px, 3.2vw, 38px); line-height:1.4;
+    letter-spacing:-0.01em; color:var(--text-dim);
+    max-width:880px; padding-left:24px; border-left:2px solid var(--signal);
+  }
+  .vision-statement .accent{ color:var(--text); }
+  .vision-pillars{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden; }
+  .vision-pillar{ background:var(--bg-panel); padding:30px 26px; transition:background 0.25s ease; }
+  .vision-pillar:hover{ background:var(--bg-panel-2); }
+  .vp-num{ font-family:var(--font-mono); font-size:12px; color:var(--signal); margin-bottom:14px; }
+  .vp-title{ font-size:17px; font-weight:700; color:var(--text); margin-bottom:10px; }
+  .vp-desc{ font-size:13.5px; color:var(--text-dim); line-height:1.55; }
+  @media (max-width: 800px){
+    .vision-pillars{ grid-template-columns:1fr; }
+    .vision-statement{ padding-left:16px; }
+  }
+
   /* Skills */
-  .skills-grid{ display:grid; grid-template-columns:repeat(5, 1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden; }
-  @media (max-width: 1100px){ .skills-grid{ grid-template-columns:repeat(3, 1fr); } }
+  .skills-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden; }
+  @media (max-width: 1100px){ .skills-grid{ grid-template-columns:repeat(2, 1fr); } }
   .skill-card{ background:var(--bg-panel); padding:28px 22px; transition:background 0.25s ease; }
   .skill-card:hover{ background:var(--bg-panel-2); }
   .skill-card-head{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
@@ -307,7 +357,6 @@
     .about-grid{ grid-template-columns:1fr; gap:40px; }
     .skills-grid{ grid-template-columns:1fr 1fr; }
     .project-card{ grid-template-columns:1fr; gap:12px; }
-    .project-date{ order:-1; }
     .two-col{ grid-template-columns:1fr; gap:48px; }
     footer{ flex-direction:column; gap:8px; text-align:center; }
   }
@@ -326,7 +375,14 @@
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#achievements">Achievements</a>
+    <a href="#vision">Vision</a>
     <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    </button>
   </div>
 </nav>
 
@@ -370,6 +426,7 @@
           <div class="interest-item"><span class="idx">01</span> Web Development — Frontend, Web Frameworks</div>
           <div class="interest-item"><span class="idx">02</span> Data Science & Analytics — Big Data, Visualization, ML</div>
           <div class="interest-item"><span class="idx">03</span> Machine Learning & AI Engineering</div>
+          <div class="interest-item"><span class="idx">04</span> Automation — Workflow & Process Automation</div>
         </div>
       </div>
 
@@ -400,6 +457,12 @@
         <div class="skill-card-head"><span class="skill-icon"></span><span class="skill-cat">Languages</span></div>
         <div class="skill-items">
           <span class="skill-chip">C</span><span class="skill-chip">Python</span><span class="skill-chip">Java</span><span class="skill-chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-head"><span class="skill-icon"></span><span class="skill-cat">AI & Machine Learning</span></div>
+        <div class="skill-items">
+          <span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">scikit-learn</span><span class="skill-chip">RAG</span><span class="skill-chip">Prompt Engineering</span>
         </div>
       </div>
       <div class="skill-card">
@@ -435,7 +498,6 @@
     <div class="section-head reveal">
       <span class="section-tag">Selected Work</span>
       <h2 class="section-title">Projects.</h2>
-      <p class="section-sub">Two builds that shaped how I think about product and retrieval.</p>
     </div>
     <div class="project-list reveal">
       <div class="project-card">
@@ -460,7 +522,7 @@
             <span class="tag">Snowflake Python Connector</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">YAML</span>
           </div>
         </div>
-        <div class="project-date">Feb 2025</div>
+        <div class="project-date">June 2026</div>
       </div>
       <div class="project-card">
         <div class="project-num">03</div>
@@ -472,6 +534,17 @@
           </div>
         </div>
         <div class="project-date">Feb 2025</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div>
+          <div class="project-title">E-Commerce Email Automation (Zepto)</div>
+          <div class="project-desc">Designed an event-driven workflow using n8n to automate routine e-commerce email tasks for Zepto — triggering order confirmations, status updates, and follow-ups without manual intervention.</div>
+          <div class="project-tags">
+            <span class="tag">n8n</span><span class="tag">Event-Driven Workflow</span><span class="tag">Email Automation</span><span class="tag">Webhooks</span>
+          </div>
+        </div>
+        <div class="project-date">July 2026</div>
       </div>
     </div>
   </div>
@@ -556,6 +629,19 @@
   </div>
 </section>
 
+<section id="vision">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Vision</span>
+      <h2 class="section-title">What I'm building toward.</h2>
+    </div>
+
+    <div class="vision-statement reveal">
+      <span class="accent">I aspire to work on real-world AI products that turn business challenges into intelligent solutions</span> — through innovative problem-solving, scalable software development, and continuous learning, alongside teams building impactful technology for millions of users.
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="section-inner">
     <span class="section-tag">Get in touch</span>
@@ -576,11 +662,24 @@
 </footer>
 
 <script>
+  // Theme toggle (light/dark)
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if(savedTheme){ root.setAttribute('data-theme', savedTheme); }
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('portfolio-theme', next);
+  });
+
   // Terminal typing sequence
   const lines = [
     { key: "name", val: "Sabari Ram S" },
     { key: "role", val: "AI & Data Science Student" },
-    { key: "focus", val: "RAG systems · Web Dev · Data Analytics" },
+    { key: "focus", val: "RAG systems · Web Dev · Data Analytics · Automation" },
     { key: "status", val: "Open to work" }
   ];
   const termBody = document.getElementById('termBody');
